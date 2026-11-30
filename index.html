@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paceform · The AI coach that reads your body</title>
+<meta name="viewport" content="width=1440">
+<link rel="preload" href="fonts/AllianceNo2-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/AllianceNo1-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-man-pad.jpg" as="image">
+<link rel="stylesheet" href="css/style.css?v=39">
+<script>/* desktop-only 1440 canvas, scaled to the window; --vh = window height in canvas px */
+(function(){const z=()=>{const s=innerWidth/1440;document.documentElement.style.zoom=s;document.documentElement.style.setProperty('--vh',Math.round(innerHeight/s)+'px')};z();addEventListener('resize',z)})();</script>
+</head>
+<body>
+
+<template id="btn"><svg class="f" viewBox="0 0 210 66"><ellipse cx="105" cy="33" rx="92" ry="26"/><path class="tk" d="M105 2v9M105 55v9M8 33h9M193 33h9"/></svg></template>
+<template id="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></template>
+<template id="logo"><svg width="20" height="20" viewBox="0 0 30 30"><circle class="st" cx="15" cy="15" r="13.5" fill="none" stroke-width="1.8"/><circle cx="15" cy="15" r="3" fill="#2FF852"/><path class="st" d="M15 1.5v5M15 23.5v5M1.5 15h5M23.5 15h5" stroke-width="1.8"/></svg></template>
+
+<nav class="nav" id="nav">
+  <div class="row l">
+    <a class="brand" href="#hero" aria-label="Paceform home" data-logo></a>
+    <div class="links" id="navlinks"><a href="#load">How it reads you</a><a href="#plan">Plans</a><a href="#coach">AI coach</a><a href="#programs">Programs</a></div>
+    <div class="right"><a href="#start">Log in</a><a class="chip" href="#start">Start training</a></div>
+  </div>
+</nav>
+
+<!-- 1 · HERO -->
+<section id="hero" class="pin">
+  <div class="stick">
+    <div class="media"><canvas id="heroGL" width="1440" height="810"></canvas></div>
+    <div class="shade"></div>
+    <div class="grain"></div>
+    <div class="hchip rise">AI coach · reads your body</div>
+    <div class="steps">
+      <div class="d split" data-step>Every body is different.<br>So is your plan.</div>
+      <div class="d split" data-step>Your coach should know<br>how your body moves.</div>
+      <div class="d split" data-step>Built layer by layer<br>around how you train.</div>
+    </div>
+    <!-- the logo's crosshair stretched across the hero, broken by the ring on the joint being read -->
+    <div class="cl"><i class="seg l hl"></i><i class="seg r hl"></i><i class="ring"></i><i class="dot"></i></div>
+    <div class="com l rise"><i></i>Neck rotation</div>
+    <div class="under">
+      <div class="cap l rise">Tracked live from your phone camera</div>
+      <p class="b rise">Paceform reads your body through your phone camera and plans every session around it.</p>
+      <a class="pbtn rise" href="#load" data-btn><span class="tx">See how it works <i data-arr></i></span></a>
+    </div>
+    <div class="tbl l rise"><div><span class="lb">Head turn</span><span>68°</span></div><div><span class="lb">Turn speed</span><span>410° / s</span></div><div><span class="lb">Neck load</span><span>34%</span></div></div>
+  </div>
+</section>
+
+<!-- 2 · LOAD (outline becomes the object) -->
+<section id="load" class="pin">
+  <div class="stick">
+    <!-- the section's darkness fades in over the finished hero, then the entrance plays on time -->
+    <div class="dark"></div>
+    <div class="tag l soft rise">How it reads you</div>
+    <div class="readout l rise"><span class="soft">Tracking</span>&nbsp; <span id="loadFps">60</span> fps · 17 joints</div>
+    <div class="axis"><i class="a"></i><i class="b"></i></div>
+    <p class="stmt t split">Lift anything. Paceform reads the load, the rep and the form from your phone camera.</p>
+    <p class="para b soft rise">No sensors, no straps. Computer vision follows 17 joints at 60 frames a second and logs every set for your coach.</p>
+    <div class="obj"><img class="line" src="img/kettlebell-line.png" alt=""><img class="photo" src="img/kettlebell.png" alt="Glass kettlebell"></div>
+    <svg class="dims" id="dims"></svg>
+    <a class="pbtn cta rise" href="#plan" data-btn><span class="tx">See it read you <i data-arr></i></span></a>
+  </div>
+</section>
+
+<!-- 3 · PLAN (left content, cards scroll sideways on the right) -->
+<section id="plan" class="pin">
+  <div class="stick">
+  <div class="bg"></div>
+  <div class="pseg"></div>
+  <div class="pleft">
+    <div class="tag l soft rise">Weekly plan</div>
+    <h2 class="ttl h split">Your week,<br>planned by AI</h2>
+    <p class="desc b soft rise">Every night your coach drafts the week from your sleep, heart rate and last session. Filter by discipline to see where the load goes.</p>
+    <div class="flabel l soft rise">Filter by discipline</div>
+    <div class="tabs l rise" id="tabs"><button class="on" data-f="all">All</button><button data-f="str">Strength</button><button data-f="run">Run</button><button data-f="ride">Ride</button><button data-f="mob">Mobility</button></div>
+    <div class="tools l rise"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Export</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>History</span></div>
+  </div>
+  <div class="pright"><div class="cards" id="pcards">
+    <!-- weekly load: one number, its context, then the split -->
+    <div class="glass c1 rise" style="transition-delay:.05s">
+      <div class="l soft">Weekly load</div>
+      <div class="big"><span class="h cnt" data-to="412">0</span><span class="l soft">AU</span></div>
+      <div class="l delta"><i class="dot"></i>8% above last week</div>
+      <div class="mix"><i class="str" data-f="str" style="--w:168"></i><i class="run" data-f="run" style="--w:142"></i><i class="ride" data-f="ride" style="--w:72"></i><i class="mob" data-f="mob" style="--w:30"></i></div>
+      <div class="legend">
+        <div class="lg" data-f="str"><span class="l"><i class="sw str"></i>Strength</span><span class="l">168</span></div>
+        <div class="lg" data-f="run"><span class="l"><i class="sw run"></i>Run</span><span class="l">142</span></div>
+        <div class="lg" data-f="ride"><span class="l"><i class="sw ride"></i>Ride</span><span class="l">72</span></div>
+        <div class="lg" data-f="mob"><span class="l"><i class="sw mob"></i>Mobility</span><span class="l">30</span></div>
+      </div>
+      <div class="target">
+        <div class="l soft">Target range</div>
+        <div class="rng"><i class="band"></i><i class="pin" style="--x:.64"></i></div>
+        <div class="l soft ends"><span>380</span><span>440</span></div>
+      </div>
+    </div>
+    <!-- today: the one session that matters now -->
+    <div class="glass c2 rise" data-f="str" style="transition-delay:.12s">
+      <div class="hd l"><span class="soft">Today · Mon</span><span class="pill">Readiness 86</span></div>
+      <img src="img/prog-1.jpg" alt="Barbell grip">
+      <h3 class="t">Lower body strength</h3>
+      <div class="l soft">52 min · 168 AU · RPE 8</div>
+      <div class="sets">
+        <div class="l"><span>Back squat</span><span class="soft">4 × 6 · 80 kg</span></div>
+        <div class="l"><span>Romanian deadlift</span><span class="soft">3 × 8 · 60 kg</span></div>
+        <div class="l"><span>Calf raise</span><span class="soft">3 × 15</span></div>
+      </div>
+    </div>
+    <!-- the week: one row per day -->
+    <div class="glass c3 rise" style="transition-delay:.2s">
+      <div class="hd"><h3 class="t">This week</h3><div class="l soft">Drafted 05:40 from last night's sleep</div></div>
+      <div class="week">
+        <div class="wr wh l soft"><span>Day</span><span>Session</span><span>Time</span><span>Effort</span><span>Load</span><span class="au">AU</span></div>
+        <div class="wr today l" data-f="str"><span class="dy"><i class="now"></i>Mon</span><span class="ss"><span>Lower body strength</span><span class="soft">Strength</span></span><span class="soft">52 min</span><span class="soft">RPE 8</span><span class="bar"><i style="--w:1.000"></i></span><span class="au">168</span></div>
+        <div class="wr rest l" data-f="rest"><span class="dy">Tue</span><span class="ss"><span>Recovery walk</span><span class="soft">Rest</span></span><span class="soft">20 min</span><span class="soft">Easy</span><span class="bar off"></span><span class="au">–</span></div>
+        <div class="wr l" data-f="run"><span class="dy">Wed</span><span class="ss"><span>Tempo run</span><span class="soft">Run</span></span><span class="soft">40 min</span><span class="soft">Zone 3</span><span class="bar"><i style="--w:0.571"></i></span><span class="au">96</span></div>
+        <div class="wr l" data-f="run"><span class="dy">Thu</span><span class="ss"><span>Hill strides</span><span class="soft">Run</span></span><span class="soft">24 min</span><span class="soft">Zone 5</span><span class="bar"><i style="--w:0.274"></i></span><span class="au">46</span></div>
+        <div class="wr rest l" data-f="rest"><span class="dy">Fri</span><span class="ss"><span>Sleep focus</span><span class="soft">Rest</span></span><span class="soft">All day</span><span class="soft">Off</span><span class="bar off"></span><span class="au">–</span></div>
+        <div class="wr l" data-f="ride"><span class="dy">Sat</span><span class="ss"><span>Endurance ride</span><span class="soft">Ride</span></span><span class="soft">90 min</span><span class="soft">Zone 2</span><span class="bar"><i style="--w:0.429"></i></span><span class="au">72</span></div>
+        <div class="wr l" data-f="mob"><span class="dy">Sun</span><span class="ss"><span>Hip mobility</span><span class="soft">Mobility</span></span><span class="soft">20 min</span><span class="soft">Easy</span><span class="bar"><i style="--w:0.179"></i></span><span class="au">30</span></div>
+      </div>
+      <div class="note"><span class="l soft">Coach note</span><span class="b">You slept 7 h 40 and recovery is high. Monday's squat goes up 2.5 kg.</span></div>
+    </div>
+  </div></div>
+  </div>
+</section>
+
+<!-- 4 · AI COACH (focus list, liquid image change) -->
+<section id="coach" class="pin">
+  <div class="stick">
+    <canvas id="coachGL" width="1440" height="810"></canvas>
+    <svg class="marks" id="marks"></svg>
+    <div class="cpanel glass">
+    <div class="tag l soft">How it coaches</div>
+    <div class="act" id="act">
+      <div><h3 class="t split">Reads you</h3><p class="b soft rise">Your phone camera maps 17 joints and 24 muscle groups in every session, then scores each rep for depth, speed and control.</p></div>
+      <div><h3 class="t split">Plans ahead</h3><p class="b soft rise">Each night the model drafts tomorrow from your sleep, heart rate and the last workout. Hit your numbers and it pushes.</p></div>
+      <div><h3 class="t split">Knows when to rest</h3><p class="b soft rise">When recovery lags, the plan says so. It moves the hard day and protects the muscle you built.</p></div>
+    </div>
+    <div class="list b" id="clist">
+      <button class="on"><span class="bar"><i></i></span><span class="ix l">01</span><span class="nm">Reads you</span><span class="mt l">17 joints · 60 fps</span></button>
+      <button><span class="bar"><i></i></span><span class="ix l">02</span><span class="nm">Plans ahead</span><span class="mt l">Drafted nightly at 05:40</span></button>
+      <button><span class="bar"><i></i></span><span class="ix l">03</span><span class="nm">Knows when to rest</span><span class="mt l">Recovery 72%</span></button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · PROGRAMS (split: live globe + editorial list) -->
+<section id="programs">
+  <div class="left">
+    <div class="tag l soft">Athletes worldwide</div>
+    <canvas id="globe" width="1200" height="1200"></canvas>
+    <div class="live">
+      <div><div class="l soft">Training right now</div><div class="t" id="liveN">20,418</div></div>
+      <div><div class="l soft">Countries</div><div class="t">112</div></div>
+      <div><div class="l soft">Sessions this week</div><div class="t">1.2M</div></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="rhead l"><span class="sname">Programs</span><a href="#start" class="arrow">All 40 programs <i data-arr></i></a></div>
+    <a class="row" href="#start"><div class="txt"><h3 class="t">Strength, rebuilt</h3><div class="meta"><div class="l pm">Strength · 12 weeks</div><div class="l ds">Loads set from your squat depth</div><div class="facts l"><span>4 sessions a week</span><span class="lvl" title="Intensity"><i class="on"></i><i class="on"></i><i class="on"></i></span></div></div></div><div class="pic"><img src="img/prog-1.jpg" alt="Barbell grip"></div></a>
+    <a class="row" href="#start"><div class="txt"><h3 class="t">Endurance, paced</h3><div class="meta"><div class="l pm">Run and ride · 16 weeks</div><div class="l ds">Zones that move with your heart rate</div><div class="facts l"><span>5 sessions a week</span><span class="lvl" title="Intensity"><i class="on"></i><i class="on"></i><i class=""></i></span></div></div></div><div class="pic"><img src="img/prog-2.jpg" alt="Cyclist in motion"></div></a>
+    <a class="row" href="#start"><div class="txt"><h3 class="t">Mobility, daily</h3><div class="meta"><div class="l pm">Mobility · 20 min a day</div><div class="l ds">Built around the joints that stiffen</div><div class="facts l"><span>7 sessions a week</span><span class="lvl" title="Intensity"><i class="on"></i><i class=""></i><i class=""></i></span></div></div></div><div class="pic"><img src="img/prog-3.jpg" alt="Lunge stretch"></div></a>
+  </div>
+</section>
+
+<!-- 6 · WHY (pinned statements over a 3D particle field) -->
+<section id="why" class="pin">
+  <div class="stick">
+    <div class="bg" id="whyBg"></div>
+    <canvas id="dust" width="1440" height="810"></canvas>
+    <div class="shade"></div>
+    <div class="wtag l soft">Why Paceform</div>
+    <div class="num" id="whyN">1</div>
+    <div class="frame"><i></i><i></i><i></i><i></i></div>
+    <div class="stmts">
+      <div class="h split" data-step>If you have trained hard and still felt stuck, you are not alone.</div>
+      <div class="h split" data-step>Most plans never look at the body doing the work.</div>
+      <div class="h split" data-step>Paceform does. Every rep, every night, every body.</div>
+    </div>
+    <div class="track"><i id="whyBar"></i><span class="tk" style="left:0"></span><span class="tk" style="left:33.333%"></span><span class="tk" style="left:66.666%"></span><span class="tk" style="left:100%"></span></div>
+    <div class="tlab l soft"><span>Stuck</span><span>Unseen</span><span>Read</span></div>
+  </div>
+</section>
+
+<!-- 7 · SESSION (timeline player) -->
+<section id="session">
+  <div class="top"><h2 class="d split">Every session,<br>timed to you.</h2><p class="b rise">Your coach builds the hour block by block, then follows along live and adjusts the next block to how you moved.</p></div>
+  <div class="panel rise">
+    <div class="ctrl l"><button class="pp" id="pp" aria-label="Pause"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button><span><span id="tNow">00:00:00</span> <span class="soft">/ 00:50:00</span></span><span class="sep"></span><span class="soft">Session</span><span class="pill">Threshold</span><span class="soft" style="margin-left:auto">Heart rate</span><span id="hr">128</span><span class="soft">bpm</span></div>
+    <div class="ruler l" id="ruler"><div class="sel" id="sel"></div><div class="ph" id="ph"></div></div>
+    <div class="tiles" id="tiles">
+      <div class="tile on" style="--i:0"><div class="sq rise"><img src="img/session-1.png" alt=""></div><div class="cap l"><span>Warm-up</span><span class="soft">8 min</span></div></div>
+      <div class="tile" style="--i:1"><div class="sq rise"><img src="img/session-2.png" alt=""></div><div class="cap l"><span>Strength</span><span class="soft">14 min</span></div></div>
+      <div class="tile" style="--i:2"><div class="sq rise"><img src="img/session-3.png" alt=""></div><div class="cap l"><span>Zone 4</span><span class="soft">12 min</span></div></div>
+      <div class="tile" style="--i:3"><div class="sq rise"><img src="img/session-4.png" alt=""></div><div class="cap l"><span>Intervals</span><span class="soft">10 min</span></div></div>
+      <div class="tile" style="--i:4"><div class="sq rise"><img src="img/session-5.png" alt=""></div><div class="cap l"><span>Cool-down</span><span class="soft">6 min</span></div></div>
+    </div>
+  </div>
+  <div class="under l">
+    <div><span class="brand" data-logo style="font-size:16px">Today</span><span style="color:rgba(0,0,0,.5)">Threshold · 50 min · drafted 05:40</span></div>
+    <div style="gap:8px;padding:4px 8px 4px 24px"><span style="color:rgba(0,0,0,.5)">Swap session</span><a class="pbtn k" href="#start" data-btn><span class="tx">Start session <i data-arr></i></span></a></div>
+  </div>
+</section>
+
+<!-- 8 · START + FOOTER -->
+<section id="start" class="scr">
+  <div class="mark" id="mark"><svg viewBox="0 0 340 340"><circle class="ring" cx="170" cy="170" r="152"/><g class="tks" id="tks"><path d="M170 0v52M170 288v52M0 170h52M288 170h52"/></g><circle class="dot" cx="170" cy="170" r="30"/></svg></div>
+  <div class="brk"><svg width="40" height="360" viewBox="0 0 40 360" aria-hidden="true"><path d="M20 0V156M20 204V360M14 0h12M14 360h12" stroke="rgba(255,255,255,.32)" fill="none"/><circle cx="20" cy="180" r="14" stroke="rgba(255,255,255,.32)" fill="none"/><circle cx="20" cy="180" r="3" fill="#2FF852"/></svg></div>
+  <div class="copy">
+    <div class="l rise"><div>Start today</div><div class="soft">14 days free, no card needed</div></div>
+    <p class="t split"><span class="mid">You put in the work.</span> Paceform makes sure every rep counts.</p>
+    <a class="pbtn rise" href="#hero" data-btn><span class="tx">Start training <i data-arr></i></span></a>
+  </div>
+</section>
+<footer>
+  <div class="grid l">
+    <div><h4>Paceform</h4><p class="b" style="width:400px">The AI coach that reads your body and plans every session around it. Built layer by layer.</p></div>
+    <div><h4>Platform</h4><a href="#load">How it reads you</a><a href="#plan">Plans</a><a href="#coach">AI coach</a><a href="#programs">Programs</a></div>
+    <div><h4>Social</h4><a href="#">Instagram</a><a href="#">Strava</a><a href="#">YouTube</a><a href="#">LinkedIn</a></div>
+    <div><h4>Legal</h4><a href="#">Privacy policy</a><a href="#">Terms</a><a href="#">Cookie policy</a></div>
+  </div>
+  <div class="fbot l"><span>© 2026 Paceform</span><span>Made for every body</span></div>
+  <div class="word"><div class="sharp"><div class="run" id="w2"></div></div></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js?v=28"></script>
+</body>
+</html>

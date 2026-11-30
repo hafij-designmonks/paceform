@@ -1,0 +1,13 @@
+# Only the website is published; working files stay on this Mac
+.DS_Store
+.claude/
+options/
+refs/
+img/options/
+img/hero-man.jpg
+img/hero.jpg
+img/kettlebell.jpg
+img/tile-*.jpg
+fonts/*Light*
+fonts/*Medium*
+img/src/
