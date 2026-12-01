@@ -7,9 +7,11 @@
 <link rel="preload" href="fonts/AllianceNo2-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/AllianceNo1-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero-man-pad.jpg" as="image">
-<link rel="stylesheet" href="css/style.css?v=39">
+<link rel="stylesheet" href="css/style.css?v=40">
 <script>/* desktop-only 1440 canvas, scaled to the window; --vh = window height in canvas px */
-(function(){const z=()=>{const s=innerWidth/1440;document.documentElement.style.zoom=s;document.documentElement.style.setProperty('--vh',Math.round(innerHeight/s)+'px')};z();addEventListener('resize',z)})();</script>
+(function(){const z=()=>{const s=(document.documentElement.clientWidth||innerWidth)/1440;document.documentElement.style.zoom=s;document.documentElement.style.setProperty('--vh',Math.round(innerHeight/s)+'px')};z();addEventListener('resize',z);addEventListener('DOMContentLoaded',z);addEventListener('load',z);
+  /* never let the page drift sideways (wide layers bleed past the right edge) */
+  addEventListener('scroll',()=>{if(scrollX)scrollTo(0,scrollY)},{passive:true})})();</script>
 </head>
 <body>
 
